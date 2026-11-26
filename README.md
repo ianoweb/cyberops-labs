@@ -2,7 +2,7 @@
 
 **Ian Otieno** · BSc Information Technology, University of Eldoret · Eldoret, Kenya
 
-I am building hands-on experience for a **SOC Analyst / ICT security** role. This repository documents the labs I complete in the **Cisco CyberOps Associate** course (in progress). Each lab is written up as a short case study: the environment, what I did, what I observed, the security finding, and what I would recommend.
+I am building hands-on experience for a **SOC Analyst** role. This repository documents the labs I complete in the **Cisco CyberOps Associate** course (in progress). Each lab is written up as a short case study: the environment, what I did, what I observed, the security finding, and what I would recommend.
 
 All work was done in simulated or authorised lab environments. Cisco's lab instructions are not reproduced here; the analysis and write-ups are my own.
 
