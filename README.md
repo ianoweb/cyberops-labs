@@ -23,6 +23,6 @@ Network traffic analysis · Packet inspection · Wireshark · SQL injection anal
 
 ## Contact
 
-[![LinkedIn](assets/linkedin.png)](https://www.linkedin.com/in/ian-otieno-ke/) [linkedin.com/in/ian-otieno-ke](https://www.linkedin.com/in/ian-otieno-ke/)
+<a href="https://www.linkedin.com/in/ian-otieno-ke/"><img src="assets/linkedin.png" alt="LinkedIn" height="20"></a>&nbsp;<a href="https://www.linkedin.com/in/ian-otieno-ke/">linkedin.com/in/ian-otieno-ke</a>
 
-[![Email](assets/gmail.png)](mailto:kagotian@gmail.com) [kagotian@gmail.com](mailto:kagotian@gmail.com)
+<a href="mailto:kagotian@gmail.com"><img src="assets/gmail.png" alt="Email" height="20"></a>&nbsp;<a href="mailto:kagotian@gmail.com">kagotian@gmail.com</a>
