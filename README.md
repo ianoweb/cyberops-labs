@@ -10,7 +10,8 @@ All work was done in simulated or authorised lab environments. Cisco's lab instr
 
 | Lab | What it shows | Tools | Write-up |
 |---|---|---|---|
-| 15.2.7 Logging Network Activity | Cleartext FTP credentials, ICMP debugging, Syslog review | Packet Tracer, FTP, Telnet, Syslog | [View](labs/15.2.7-logging-network-activity/) |
+| 17.2.6 Attacking a MySQL Database | Five-step SQL injection reconstructed from a packet capture, ending in credential disclosure and a cracked hash | Wireshark, CrackStation | [View](labs/17.2.6-attacking-a-mysql-database) |
+| 15.2.7 Logging Network Activity | Cleartext FTP credentials, ICMP debugging, Syslog review | Packet Tracer, FTP, Telnet, Syslog | [View](labs/15.2.7-logging-network-activity) |
 
 ## How each write-up is structured
 
@@ -18,10 +19,10 @@ Summary · Objectives · Environment and scope · Method and observations · Fin
 
 ## Skills covered so far
 
-Network traffic analysis · Packet inspection · Log review · Syslog · Risk identification · Security recommendations · Technical documentation
+Network traffic analysis · Packet inspection · Wireshark · SQL injection analysis · Log review · Syslog · Password hash analysis · Risk identification · Security recommendations · Technical documentation
 
 ## Contact
 
-<a href="https://www.linkedin.com/in/ian-otieno-ke/"><img src="assets/linkedin.png" alt="LinkedIn" width="24" align="absmiddle"></a> <a href="https://www.linkedin.com/in/ian-otieno-ke/">linkedin.com/in/ian-otieno-ke</a>
+[![LinkedIn](assets/linkedin.png)](https://www.linkedin.com/in/ian-otieno-ke/) [linkedin.com/in/ian-otieno-ke](https://www.linkedin.com/in/ian-otieno-ke/)
 
-<a href="mailto:kagotian@gmail.com"><img src="assets/gmail.png" alt="Email" width="24" align="absmiddle"></a> <a href="mailto:kagotian@gmail.com">kagotian@gmail.com</a>
+[![Email](assets/gmail.png)](mailto:kagotian@gmail.com) [kagotian@gmail.com](mailto:kagotian@gmail.com)
