@@ -9,9 +9,10 @@ All work was done in simulated or authorised lab environments. Cisco's lab instr
 ## Labs
 
 | Lab | What it shows | Tools | Write-up |
-|---|---|---|---|
-| 17.2.6 Attacking a MySQL Database | Five-step SQL injection reconstructed from a packet capture, ending in credential disclosure and a cracked hash | Wireshark, CrackStation | [View](labs/17.2.6-attacking-a-mysql-database) |
-| 15.2.7 Logging Network Activity | Cleartext FTP credentials, ICMP debugging, Syslog review | Packet Tracer, FTP, Telnet, Syslog | [View](labs/15.2.7-logging-network-activity) |
+| --- | --- | --- | --- |
+| 21.1.6 Hashing Things Out | A one-character file edit detected through a changed SHA-256 hash, and a download verified against its published hash | OpenSSL, sha256sum, sha512sum, nano | [View](https://github.com/ianoweb/cyberops-labs/blob/main/labs/21.1.6-hashing-things-out) |
+| 17.2.6 Attacking a MySQL Database | Five-step SQL injection reconstructed from a packet capture, ending in credential disclosure and a cracked hash | Wireshark, CrackStation | [View](https://github.com/ianoweb/cyberops-labs/blob/main/labs/17.2.6-attacking-a-mysql-database) |
+| 15.2.7 Logging Network Activity | Cleartext FTP credentials, ICMP debugging, Syslog review | Packet Tracer, FTP, Telnet, Syslog | [View](https://github.com/ianoweb/cyberops-labs/blob/main/labs/15.2.7-logging-network-activity) |
 
 ## How each write-up is structured
 
@@ -19,10 +20,10 @@ Summary · Objectives · Environment and scope · Method and observations · Fin
 
 ## Skills covered so far
 
-Network traffic analysis · Packet inspection · Wireshark · SQL injection analysis · Log review · Syslog · Password hash analysis · Risk identification · Security recommendations · Technical documentation
+Network traffic analysis · Packet inspection · Wireshark · SQL injection analysis · Log review · Syslog · Password hash analysis · Cryptographic hashing (SHA-256, SHA-512) · File integrity verification · Linux command line · Risk identification · Security recommendations · Technical documentation
 
 ## Contact
 
-<a href="https://www.linkedin.com/in/ian-otieno-ke/"><img src="assets/linkedin.png" alt="LinkedIn" height="20"></a>&nbsp;<a href="https://www.linkedin.com/in/ian-otieno-ke/">linkedin.com/in/ian-otieno-ke</a>
+<a href="https://www.linkedin.com/in/ian-otieno-ke/"><img src="assets/linkedin.png" alt="LinkedIn" height="20"></a> [linkedin.com/in/ian-otieno-ke](https://www.linkedin.com/in/ian-otieno-ke/)
 
-<a href="mailto:kagotian@gmail.com"><img src="assets/gmail.png" alt="Email" height="20"></a>&nbsp;<a href="mailto:kagotian@gmail.com">kagotian@gmail.com</a>
+<a href="mailto:kagotian@gmail.com"><img src="assets/gmail.png" alt="Email" height="20"></a> [kagotian@gmail.com](mailto:kagotian@gmail.com)
