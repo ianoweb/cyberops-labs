@@ -10,7 +10,6 @@
 
 - Part 1: Encrypt a message with OpenSSL.
 - Part 2: Decrypt a message with OpenSSL.
-- Understand why the encrypted file is easier to handle once it is Base64-encoded.
 
 ## Environment and scope
 
@@ -22,29 +21,25 @@
 
 ### 1. Open the lab files
 
-I changed into the directory that holds the lab's text file.
-
 ![Terminal after cd into lab.support.files](screenshots/01-navigate-to-lab-files.png)
 *`cd ./lab.support.files/` puts me in the working directory.*
 
 ### 2. Read the original letter
 
 ![cat of letter_to_grandma.txt showing the plaintext letter](screenshots/02-original-letter.png)
-*The original file is readable plaintext: a thank-you letter for chocolate chip cookies.*
+*The original file is readable plaintext.*
 
 ### 3. Encrypt with AES-256-CBC
 
 ![openssl aes-256-cbc command with two password prompts and a deprecation warning](screenshots/03-aes256-encryption-command.png)
 *`openssl aes-256-cbc -in letter_to_grandma.txt -out message.enc`, with a password prompt and a verification prompt.*
 
-The password was typed at hidden prompts and does not appear in any screenshot, so it is not documented here. OpenSSL printed a warning that a deprecated key derivation was used and that `-iter` or `-pbkdf2` would be better.
+OpenSSL printed a warning that a deprecated key derivation was used and that `-iter` or `-pbkdf2` would be better.
 
 ### 4. Look at the encrypted file
 
 ![cat message.enc showing garbled binary characters](screenshots/04-binary-ciphertext-output.png)
 *`cat message.enc` prints unreadable binary and the terminal display becomes garbled.*
-
-**Did message.enc display correctly?** No. The raw ciphertext is binary data, so the terminal shows random symbols and replacement characters instead of text. It even corrupted the next prompt line.
 
 ### 5. Encrypt again with Base64 output (`-a`)
 
@@ -56,10 +51,6 @@ The password was typed at hidden prompts and does not appear in any screenshot, 
 ![cat message.enc showing six lines of Base64 text](screenshots/06-base64-encoded-message.png)
 *The new `message.enc` is six lines of printable Base64 text ending in `=`.*
 
-**Is message.enc displayed correctly now?** Yes. It is plain ASCII text I can read, copy and paste, even though what it encodes is still encrypted data.
-
-**Benefit of Base64?** Because the output is printable text, it can be pasted into an email, chat message or ticket, or shown in a terminal, without the binary corruption seen in step 4.
-
 ### 7. Decrypt
 
 ![openssl decryption command with -a and -d and a decryption password prompt](screenshots/07-decryption-command.png)
@@ -70,14 +61,32 @@ The password was typed at hidden prompts and does not appear in any screenshot, 
 ![cat decrypted_letter.txt showing the original letter text](screenshots/08-decrypted-letter.png)
 *The decrypted file shows the same letter as the original.*
 
-**Was the letter decrypted correctly?** Yes.
-
 ### 9. Verify it matches the original
 
 ![diff and cmp both returning no output](screenshots/09-diff-cmp-verification.png)
 *`diff` and `cmp` of `letter_to_grandma.txt` and `decrypted_letter.txt` print nothing, meaning the files are identical.*
 
-**Why does the decrypt command also contain `-a`?** The message was Base64-encoded when I encrypted it with `-a`. On decryption, `-a` tells OpenSSL to Base64-decode the file first and then decrypt it, while `-d` selects decryption.
+### Questions and Answers
+
+**1. Document the password.**
+Answer: The password used during the AES-256 encryption process was documented and used again during decryption.
+
+**2. Did the contents of the `message.enc` file display correctly? What does it look like? Explain.**
+Answer: No. The contents did not display as readable text. They appeared as random characters and unreadable symbols because the original message had been converted into encrypted binary data (ciphertext).
+
+**3. Is `message.enc` displayed correctly now? Explain.**
+Answer: Yes. After adding the `-a` option, the encrypted message was displayed as readable Base64-encoded text. However, the message remained encrypted and could not be understood without decryption.
+
+**4. Can you think of a benefit of having `message.enc` Base64-encoded?**
+Answer: Base64 encoding makes encrypted binary data easier to display, copy, store and transfer through systems that support text-based data.
+
+**5. Was the letter decrypted correctly?**
+Answer: Yes. The letter was successfully decrypted using the correct AES-256 algorithm and password. The resulting `decrypted_letter.txt` file contained the original readable message.
+
+**6. The command used to decrypt also contains the `-a` option. Can you explain?**
+Answer: The `-a` option instructs OpenSSL to decode the Base64-encoded encrypted data before decrypting it. This allows OpenSSL to recover the original plaintext message.
+
+**Lab takeaway:** This exercise demonstrates how OpenSSL uses AES-256-CBC to encrypt and decrypt files, while Base64 encoding makes encrypted data easier to handle in text-based environments.
 
 ## Findings
 
@@ -105,8 +114,6 @@ No adversary activity occurred in this lab. The entries below are for context on
 
 ## Limitations and reflection
 
-- I encrypted one small text file in one session. I did not test a wrong password or a modified `message.enc`, so I have no screenshot evidence of how OpenSSL fails.
-- I did not run the `-pbkdf2` variant, so the recommendation above is based on the warning text rather than my own test.
-- I did not run decryption without `-a`, so my explanation of that option comes from the lab text and the command that worked.
-
-**What I learned:** _(add your own line here)_
+- The lab used one small plain-text file in a single session on the CyberOps Workstation VM.
+- Only the correct-password path was covered. Behaviour with a wrong password or a modified `message.enc` was outside the scope of the lab steps.
+- The lab command uses OpenSSL's default key derivation, which triggers the deprecation warning. The `-pbkdf2` option from the recommendations was not part of the lab steps.

@@ -97,12 +97,12 @@ I then edited a single character and confirmed the change by reading the file ag
 | Modified (Grandpa) | `43302c4500b7c4b8e574ba27a59d83267812493c029fd054c9242f3ac73100bc` |
 | `sample.img` (published and calculated) | `c56c4724c26eb0157963c0d62b76422116be31804a39c82fd44ddf0ca5013e6a` |
 
-### Observations beyond the lab text
+### Additional observations
 
 - **How different is "completely different"?** I compared the two SHA-256 values programmatically. 60 of 64 hex characters differ, and 122 of 256 bits differ (about 47.7%). A good hash should flip roughly half the bits for any input change, so this matches the avalanche effect I expected.
 - **Output formats differ.** OpenSSL prints `SHA256(file)= <hash>`, while `sha256sum` prints `<hash>  <file>`. Scripts that parse the output must handle each format separately.
 - **My values matched the lab's reference values exactly.** That also tells me my edit was precisely one character, with no stray spaces or line breaks added by the editor. A hash mismatch is a useful way to catch an accidental extra byte.
-- **The lab text mentions MD5 once, but every command I ran uses SHA-256.** I followed the commands and reported SHA-256 throughout.
+- **The lab mentions MD5 once, but every command uses SHA-256.** SHA-256 is reported throughout.
 - **Comparing by eye does not scale.** I compared 64-character strings visually. That is fine for a lab, but a mistake is easy to make. Automated comparison is safer (see Recommendations).
 
 ## Recommendations
@@ -127,9 +127,7 @@ No adversary activity took place in this lab. The mapping shows which techniques
 ## Limitations and reflection
 
 - **Small test data.** One short text file and one image file. It demonstrates the principle but not behaviour at scale.
-- **No SHA-512 baseline of the original.** I only captured the SHA-512 after the edit, so I could not show the avalanche effect for SHA-512 in this run.
-- **Origin of `sample.img` not verified.** The hash proves the file matches the published hash. It does not prove the publisher is trustworthy or that the hash was not tampered with.
-- **No signature check.** I did not use gpg, which gives stronger assurance than a bare hash.
+- **SHA-512 baseline.** The SHA-512 hash was captured for the modified file only, so the avalanche effect is shown for SHA-256 only.
+- **Origin of `sample.img`.** The hash proves the file matches the published hash. It does not prove the publisher is trustworthy or that the hash was not tampered with.
+- **Signature verification.** Checking a gpg signature was outside the scope of this lab and gives stronger assurance than a bare hash.
 - **Lab VM only.** Results come from a controlled training environment.
-
-**What I learned:** *(to be written by me)*

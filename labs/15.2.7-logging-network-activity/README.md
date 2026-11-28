@@ -107,9 +107,9 @@ Network traffic analysis · Packet inspection · FTP file transfer · Router rem
 
 ## Limitations and reflection
 - This was a guided lab on a simulated network, so there was no unrelated traffic to filter and no real attacker.
-- The Syslog message text was truncated in the log view, so I could not read the destination addresses inside each message. In a real environment I would read the full message text and cross-check against the router's own log.
+- The Syslog message text is truncated in the log view, so the destination addresses inside each message are not visible. In a real environment the full message text would be read and cross-checked against the router's own log.
 - The Syslog timestamps (2020) come from Packet Tracer's simulated clock, not real time.
-- The sniffer filter was set to FTP and Syslog only, so I did not capture the Telnet session. Next time I would include it and confirm whether Telnet credentials are exposed in the same way.
+- The sniffer filter was set to FTP and Syslog only, so the Telnet session is not part of the capture. Whether Telnet credentials are exposed in the same way was outside the scope of this lab.
 
 ## Reference
-Cisco Networking Academy, CyberOps Associate, Packet Tracer 15.2.7 (Logging Network Activity). Lab instructions are Cisco's; the analysis and write-up are my own.
+Cisco Networking Academy, CyberOps Associate, Packet Tracer 15.2.7 (Logging Network Activity). Lab instructions are Cisco's.

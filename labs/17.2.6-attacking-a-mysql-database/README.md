@@ -116,5 +116,4 @@ OWASP Top 10 category: Injection.
 
 - The capture shows one session from one side. I cannot tell how the attacker found the target or what happened afterwards.
 - The login step at the start means the attacker was already authenticated to DVWA. The capture does not show how.
-- I did not test any detection rule against live traffic. A next step is to replay the PCAP through Security Onion and compare its alerts with my manual findings.
-- What I learned: [add 2 or 3 sentences in your own words, for example how reading the request and response together shows what the attacker was trying to learn at each step].
+- Detection rules were not tested against live traffic in this lab. A natural next step is to replay the PCAP through Security Onion and compare its alerts with the manual findings.
